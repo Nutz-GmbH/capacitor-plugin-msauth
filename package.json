@@ -1,6 +1,6 @@
 {
   "name": "@nutz-gmbh/capacitor-plugin-msauth",
-  "version": "4.1.0-nutz.0",
+  "version": "4.1.0-nutz.1",
   "description": "This plugin enables MSAL support for Capacitor.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -11,7 +11,7 @@
     "android/build.gradle",
     "dist/",
     "ios/Plugin/",
-    "RecognizebvCapacitorPluginMsauth.podspec"
+    "NutzGmbhCapacitorPluginMsauth.podspec"
   ],
   "author": "Recognize",
   "license": "LGPL-3.0",
