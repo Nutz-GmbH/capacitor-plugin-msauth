@@ -4,11 +4,11 @@ This plugin contains an implementation of MSAL for Capacitor.
 ## Nutz GmbH fork
 This is the Nutz GmbH fork of [`recognizegroup/capacitor-plugin-msauth`](https://github.com/recognizegroup/capacitor-plugin-msauth),
 published as `@nutz-gmbh/capacitor-plugin-msauth` on GitHub Packages. It is licensed like the original (LGPL-3.0, see `LICENSE`).
-Changes against upstream `4.1.0` (the native iOS and Android code is unchanged in `4.1.0-nutz.0`):
+Changes against upstream `4.1.0` (the native iOS and Android code is unchanged in `4.1.0-nutz.0` and `.1`):
 
 * The package is renamed and published to GitHub Packages (`.github/workflows/publish.yml`, version = git tag).
 * The web implementation was removed (it bundled its own `@azure/msal-browser` 2); on the web the plugin rejects with "unimplemented". The plugin is for the native apps only.
-* Later versions (`4.1.0-nutz.1` and up) add a silent-only login and real error codes (see the hub repository, `docs/mobile-app-plan.md`, wave C).
+* Later versions (`4.1.0-nutz.2` and up) add a silent-only login and real error codes (see the hub repository, `docs/mobile-app-plan.md`, wave C).
 
 Install (the project needs `@nutz-gmbh:registry=https://npm.pkg.github.com` in `.npmrc` and a token that can read packages):
 `npm install @nutz-gmbh/capacitor-plugin-msauth`
@@ -39,7 +39,7 @@ Install (the project needs `@nutz-gmbh:registry=https://npm.pkg.github.com` in `
     <string>msauthv3</string>
 </array>
 ```
-* (iOS) Add `import RecognizebvCapacitorPluginMsauth` to the top of the AppDelegate file to ensure that the library is linked
+* (iOS) Add `import NutzGmbhCapacitorPluginMsauth` to the top of the AppDelegate file to ensure that the library is linked
 * (iOS) if your app's AppDelegate already implements a `application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool` function, you should add the following code inside this method:
 ```swift
 if MsAuthPlugin.checkAppOpen(url: url, options: options) == true {
