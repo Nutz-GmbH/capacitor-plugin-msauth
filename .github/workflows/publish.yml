@@ -1,17 +1,28 @@
 name: publish
+
+# Publishes @nutz-gmbh/capacitor-plugin-msauth to GitHub Packages when a tag is pushed.
+# The tag is the version, e.g. `git tag 4.1.0-nutz.0 && git push origin 4.1.0-nutz.0`.
 on:
   push:
     tags: ['**']
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
   publish:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@nutz-gmbh'
       - run: npm ci
-      - run: npm set "//registry.npmjs.org/:_authToken" ${{ secrets.NPM_TOKEN }}
-      - run: npm version --commit-hooks=false --allow-same-version=true ${GITHUB_REF##*/}
-      - run: npm publish
+      # Version = tag name (a leading "v" is dropped). No git commit or tag: the tag already exists.
+      - run: npm version --no-git-tag-version --allow-same-version=true ${GITHUB_REF##*/}
+      - run: npm publish --tag latest
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
