@@ -1,89 +1,21 @@
-import { PublicClientApplication } from '@azure/msal-browser';
 import { WebPlugin } from '@capacitor/core';
 
-import type { BaseOptions, MsAuthPlugin } from './definitions';
+import type { MsAuthPlugin } from './definitions';
 
-interface WebBaseOptions extends BaseOptions {
-  redirectUri?: string;
-}
-
-interface WebLoginOptions extends WebBaseOptions {
-  scopes: string[];
-}
-
-type WebLogoutOptions = WebBaseOptions;
-
-interface AuthResult {
-  accessToken: string;
-  idToken: string;
-  scopes: string[];
-}
-
+/**
+ * Nutz fork: the web implementation (which pulled in its own copy of `@azure/msal-browser` 2) was removed.
+ * This plugin is for the native apps (iOS, Android) only. On the web use `@azure/msal-browser` directly.
+ */
 export class MsAuth extends WebPlugin implements MsAuthPlugin {
-  async login(options: WebLoginOptions): Promise<AuthResult> {
-    const context = this.createContext(options);
-
-    try {
-      return await this.acquireTokenSilently(context, options.scopes).catch(() =>
-        this.acquireTokenInteractively(context, options.scopes),
-      );
-    } catch (error) {
-      console.error('MSAL: Error occurred while logging in', error);
-
-      throw error;
-    }
+  login(): Promise<{ accessToken: string; idToken: string; scopes: string[] }> {
+    return Promise.reject(this.unimplemented('MsAuthPlugin.login is only available in the native apps.'));
   }
 
-  logout(options: WebLogoutOptions): Promise<void> {
-    const context = this.createContext(options);
-
-    if (!context.getAllAccounts()[0]) {
-      return Promise.reject(new Error('Nothing to sign out from.'));
-    } else {
-      return context.logoutPopup();
-    }
+  logout(): Promise<void> {
+    return Promise.reject(this.unimplemented('MsAuthPlugin.logout is only available in the native apps.'));
   }
 
-  logoutAll(options: WebLogoutOptions): Promise<void> {
-    return this.logout(options);
-  }
-
-  private createContext(options: WebBaseOptions) {
-    const config = {
-      auth: {
-        clientId: options.clientId,
-        domainHint: options.domainHint,
-        authority: options.authorityUrl ?? `https://login.microsoftonline.com/${options.tenant ?? 'common'}`,
-        knownAuthorities: options.knownAuthorities,
-        redirectUri: options.redirectUri ?? this.getCurrentUrl(),
-      },
-      cache: {
-        cacheLocation: 'localStorage',
-      },
-    };
-
-    return new PublicClientApplication(config);
-  }
-
-  private getCurrentUrl(): string {
-    return window.location.href.split(/[?#]/)[0];
-  }
-
-  private async acquireTokenInteractively(context: PublicClientApplication, scopes: string[]): Promise<AuthResult> {
-    const { accessToken, idToken } = await context.acquireTokenPopup({
-      scopes,
-      prompt: 'select_account',
-    });
-
-    return { accessToken, idToken, scopes };
-  }
-
-  private async acquireTokenSilently(context: PublicClientApplication, scopes: string[]): Promise<AuthResult> {
-    const { accessToken, idToken } = await context.acquireTokenSilent({
-      scopes,
-      account: context.getAllAccounts()[0],
-    });
-
-    return { accessToken, idToken, scopes };
+  logoutAll(): Promise<void> {
+    return Promise.reject(this.unimplemented('MsAuthPlugin.logoutAll is only available in the native apps.'));
   }
 }

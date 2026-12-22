@@ -1,6 +1,6 @@
 {
-  "name": "@recognizebv/capacitor-plugin-msauth",
-  "version": "3.6.2",
+  "name": "@nutz-gmbh/capacitor-plugin-msauth",
+  "version": "4.1.0-nutz.0",
   "description": "This plugin enables MSAL support for Capacitor.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -15,12 +15,15 @@
   ],
   "author": "Recognize",
   "license": "LGPL-3.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/recognizegroup/capacitor-plugin-msauth.git"
+    "url": "git+https://github.com/Nutz-GmbH/capacitor-plugin-msauth.git"
   },
   "bugs": {
-    "url": "https://github.com/recognizegroup/capacitor-plugin-msauth/issues"
+    "url": "https://github.com/Nutz-GmbH/capacitor-plugin-msauth/issues"
   },
   "keywords": [
     "capacitor",
@@ -68,9 +71,6 @@
   },
   "prettier": "@ionic/prettier-config",
   "swiftlint": "@ionic/swiftlint-config",
-  "dependencies": {
-    "@azure/msal-browser": "^2.32.2"
-  },
   "eslintConfig": {
     "extends": "@ionic/eslint-config/recommended"
   },
